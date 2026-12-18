@@ -25,6 +25,7 @@ export function cardHtml(card, opts) {
     + '<div class="card-name" style="color:' + suit.dark + '">'
     + suit.name.toUpperCase() + " " + card.value + "</div>"
     + '<div class="card-effect">' + suit.effect + "</div>"
+    + (o.tag ? '<div class="combo-tag">' + o.tag + "</div>" : "")
     + (o.keyHint ? '<div class="key-hint">key ' + o.keyHint + "</div>" : "")
     + (o.intent ? '<div class="intent-tag">NEXT PLAY</div>' : "")
     + "</div>";
@@ -81,10 +82,15 @@ export function renderTable(state, ui) {
   })).join("");
   el("river-cards").innerHTML = state.river.map((card, i) =>
     cardHtml(card, { index: i, river: true })).join("");
-  el("player-hand").innerHTML = state.player.hand.map((card, i) => cardHtml(card, {
-    index: i, selected: i === ui.selected, keyHint: i + 1,
-    unaffordable: state.player.oil < costOf(card),
-  })).join("");
+  el("player-hand").innerHTML = state.player.hand.map((card, i) => {
+    const plan = previewPlay(state, state.player, state.foe, card);
+    const tag = plan.crossing ? "CROSSING" : plan.surge ? "SURGE"
+      : plan.capture ? "CAPTURE" : "";
+    return cardHtml(card, {
+      index: i, selected: i === ui.selected, keyHint: i + 1, tag,
+      unaffordable: state.player.oil < costOf(card),
+    });
+  }).join("");
 
   el("foe-bank").innerHTML = '<div class="bank-label">FERRYMAN BANKED</div>'
     + state.foe.bank.slice(-6).map(miniHtml).join("");
@@ -94,6 +100,8 @@ export function renderTable(state, ui) {
   const intent = ui.intent;
   el("intent-box").innerHTML = intent && intent.card
     ? "<b>Ferryman intent: " + cardName(intent.card) + "</b><br>"
+      + (intent.plan.damage ? "It deals " + intent.plan.damage + " damage. " : "")
+      + (intent.plan.capture ? "It captures the river card. " : "")
       + '<span class="counter">' + counterHint(state, intent) + "</span>"
     : "<b>Ferryman intent</b><br><span class=\"counter\">He is watching the river.</span>";
 

@@ -2,13 +2,13 @@
 // A suit is told apart by shape, colour and name, never by text alone.
 export const SUITS = [
   { id: "ember", name: "Ember", glyph: "▲", color: "#ff5a3c", dark: "#8f1f0e",
-    effect: "Burn: damage half its value, rounded up" },
+    effect: "Burn: damage half value" },
   { id: "tide", name: "Tide", glyph: "●", color: "#2ea8ff", dark: "#0b4f7c",
-    effect: "Mend: heal half its value, rounded up" },
+    effect: "Mend: heal half value" },
   { id: "reed", name: "Reed", glyph: "◆", color: "#35d07f", dark: "#0e5c34",
-    effect: "Gather: gain oil and score its value" },
+    effect: "Gather: oil, double score" },
   { id: "stone", name: "Stone", glyph: "■", color: "#ffb52e", dark: "#7c4d05",
-    effect: "Ward: shield half its value, rounded up" },
+    effect: "Ward: shield half value" },
 ];
 
 export const TUNING = {

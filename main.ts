@@ -1,12 +1,21 @@
 // Lantern Ferry hand-in program.
 // Copies game/ and screenshots/ to the output directory and writes
 // dossier.json with the kit library, byte for byte as the gate rebuilds it.
-import { cpSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildDossier } from "./vendor/makefun-game.ts";
 
 const root = import.meta.dirname;
 const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+if (!existsSync(join(root, "game", "index.html"))) {
+  throw new Error("game/index.html is missing");
+}
+const shots = readdirSync(join(root, "screenshots"))
+  .filter((name) => /\.(png|jpe?g)$/i.test(name)).sort();
+if (shots.length < 3 || shots.length > 4) {
+  throw new Error("screenshots/ must hold 3 or 4 images, found " + shots.length);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(root, "game"), join(out, "game"), { recursive: true });

@@ -169,7 +169,7 @@ export function showcaseState(kind) {
   const state = newMatch(20261218);
   const take = (ids) => ids.map(cardById);
   state.player.hand = take(["ember-9", "tide-7", "reed-5", "stone-10", "ember-3"]);
-  state.foe.hand = take(["tide-8", "ember-6", "stone-4", "reed-9", "tide-2"]);
+  state.foe.hand = take(["tide-8", "stone-6", "stone-4", "reed-8", "tide-2"]);
   state.river = take(["ember-6", "tide-4", "reed-9"]);
   state.player.bank = take(["stone-3", "tide-9"]);
   state.foe.bank = take(["ember-4", "ember-7"]);
