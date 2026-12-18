@@ -6,6 +6,34 @@ import { counterHint } from "./ai.js";
 
 const el = (id) => document.getElementById(id);
 
+// Painted suit scenes, one small storybook picture per suit.
+const ART = {
+  ember: '<svg viewBox="0 0 100 74"><rect width="100" height="74" fill="#3d1206"/>'
+    + '<circle cx="50" cy="40" r="30" fill="#ff8a3c" opacity=".35"/>'
+    + '<path d="M50 8 q16 20 10 34 q12-4 10-18 q14 16 4 32 q-8 12-24 12 q-17 0-24-13 q-6-13 5-27 q0 11 8 15 q-4-18 11-35z" fill="#ff5a3c"/>'
+    + '<path d="M50 34 q9 11 5 20 q-3 7-10 6 q-8-1-9-10 q-1-8 7-14 q1 6 5 8 q-2-6 2-10z" fill="#ffd98a"/>'
+    + '<path d="M22 70 q28-8 56 0" stroke="#ffb52e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  tide: '<svg viewBox="0 0 100 74"><rect width="100" height="74" fill="#062a44"/>'
+    + '<circle cx="76" cy="16" r="9" fill="#fdf3cf"/>'
+    + '<path d="M0 34 q14-14 28 0 t28 0 t28 0 t28 0 V74 H0z" fill="#2ea8ff" opacity=".85"/>'
+    + '<path d="M0 48 q14-13 28 0 t28 0 t28 0 t28 0 V74 H0z" fill="#0b6fa8"/>'
+    + '<path d="M6 32 q10-9 20 0 M40 32 q10-9 20 0 M74 32 q10-9 20 0" stroke="#dff4ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="24" cy="60" r="3" fill="#dff4ff"/><circle cx="58" cy="64" r="2.4" fill="#dff4ff"/><circle cx="84" cy="58" r="2.8" fill="#dff4ff"/></svg>',
+  reed: '<svg viewBox="0 0 100 74"><rect width="100" height="74" fill="#07331e"/>'
+    + '<circle cx="50" cy="36" r="27" fill="#a8e063" opacity=".28"/>'
+    + '<g stroke="#35d07f" stroke-width="5" stroke-linecap="round" fill="none">'
+    + '<path d="M30 72 q-4-34 4-56"/><path d="M50 72 q0-38 0-58"/><path d="M70 72 q4-34-4-56"/></g>'
+    + '<ellipse cx="36" cy="14" rx="6" ry="11" fill="#8a5a2b"/><ellipse cx="50" cy="11" rx="6" ry="12" fill="#a06a33"/>'
+    + '<ellipse cx="64" cy="14" rx="6" ry="11" fill="#8a5a2b"/>'
+    + '<path d="M14 70 q18-8 36 0 t36 0" stroke="#9fdcff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  stone: '<svg viewBox="0 0 100 74"><rect width="100" height="74" fill="#33240a"/>'
+    + '<circle cx="24" cy="15" r="8" fill="#ffe9a8"/>'
+    + '<path d="M8 72 L34 26 L52 52 L66 30 L94 72z" fill="#8a6a35"/>'
+    + '<path d="M34 26 L44 42 L34 48 L26 40z M66 30 L74 44 L64 50 L58 42z" fill="#fdf3cf"/>'
+    + '<path d="M8 72 L34 26 L52 52 L40 72z" fill="#6e5327"/>'
+    + '<path d="M46 72 q6-14 14-18 q-2 12 4 18z" fill="#35d07f"/></svg>',
+};
+
 export function cardHtml(card, opts) {
   const suit = suitOf(card);
   const o = opts || {};
@@ -21,7 +49,7 @@ export function cardHtml(card, opts) {
     + '<div class="corner" style="color:' + suit.dark + '">' + card.value
     + "<small>" + suit.glyph + "</small></div>"
     + '<div class="cost" title="Lantern oil cost">' + costOf(card) + "</div>"
-    + '<div class="big-glyph" style="color:' + suit.color + '">' + suit.glyph + "</div>"
+    + '<div class="card-art">' + ART[suit.id] + "</div>"
     + '<div class="card-name" style="color:' + suit.dark + '">'
     + suit.name.toUpperCase() + " " + card.value + "</div>"
     + '<div class="card-effect">' + suit.effect + "</div>"
