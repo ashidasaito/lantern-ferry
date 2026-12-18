@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ferry, a card duel on the river</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="river-glow"></div>
+  <header id="topbar">
+    <div class="brand"><span class="brand-lantern">◆</span> LANTERN FERRY</div>
+    <div id="round-label">Round 1</div>
+    <div id="deck-label">Deck 25</div>
+    <button id="mute-btn" type="button">Sound on (M)</button>
+    <button id="help-btn" type="button">Rules (H)</button>
+  </header>
+
+  <section id="foe-row" class="side-row">
+    <div class="side-card" id="foe-card"></div>
+    <div class="hand" id="foe-hand" aria-label="Ferryman hand"></div>
+    <div class="bank" id="foe-bank" aria-label="Ferryman banked cards"></div>
+  </section>
+
+  <section id="river-row">
+    <div class="river-label">THE RIVER<br><span>match a suit to capture</span></div>
+    <div class="hand" id="river-cards" aria-label="River cards"></div>
+    <div id="intent-box"></div>
+  </section>
+
+  <div id="banner" role="status"></div>
+
+  <section id="player-row" class="side-row">
+    <div class="side-card" id="player-card"></div>
+    <div class="hand" id="player-hand" aria-label="Your hand"></div>
+    <div class="bank" id="player-bank" aria-label="Your banked cards"></div>
+  </section>
+
+  <footer id="controls">
+    <div id="preview">Pick a card. Keys 1 to 5 select, Enter plays, X burns for oil.</div>
+    <button id="play-btn" type="button">Play card (Enter)</button>
+    <button id="burn-btn" type="button">Burn for oil (X)</button>
+    <button id="new-btn" type="button">New match (Space)</button>
+  </footer>
+
+  <aside id="legend"></aside>
+  <div id="overlay"></div>
+  <div id="sparks"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
