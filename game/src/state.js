@@ -1,12 +1,12 @@
 // Match state and every rule that changes it. Pure logic, no DOM,
 // so the same code runs in the browser and in the headless tests.
-import { TUNING, costOf, cardName } from "./config.js";
+import { TUNING, costOf, cardName, fateOf } from "./config.js";
 import { buildDeck, shuffle, makeRng, cardById } from "./deck.js";
 
 export function newSide() {
   return {
     life: TUNING.life, shield: 0, oil: TUNING.startOil,
-    score: 0, crossings: 0, hand: [], bank: [],
+    score: 0, crossings: 0, streak: 0, hand: [], bank: [],
   };
 }
 
@@ -61,9 +61,19 @@ export function previewPlay(state, side, foe, card) {
   if (card.suit === "tide") out.heal += half;
   if (card.suit === "reed") { out.oilGain += 2; out.scoreGain += card.value; }
   if (card.suit === "stone") out.shield += half;
+  // Tonight's fate favours one suit for both sides of the table.
+  out.fate = fateOf(state).suit === card.suit;
+  if (out.fate && card.suit === "ember") out.damage += 2;
+  if (out.fate && card.suit === "tide") out.heal += 2;
+  if (out.fate && card.suit === "reed") { out.oilGain += 1; out.scoreGain += 4; }
+  if (out.fate && card.suit === "stone") out.shield += 2;
   if (capture) out.scoreGain += capture.value;
   if (surge) out.damage += TUNING.surgeDamage;
   if (crossing) out.damage += TUNING.crossingDamage;
+  // Chaining captures and combos builds a lantern streak worth bonus score.
+  out.combo = Boolean(capture || surge || crossing);
+  out.streakAfter = out.combo ? (side.streak || 0) + 1 : 0;
+  if (out.streakAfter >= 2) out.scoreGain += out.streakAfter * 2;
   out.lethal = foe.life + foe.shield <= out.damage;
   return out;
 }
@@ -108,6 +118,9 @@ export function playCard(state, who, handIndex) {
   if (plan.shield > 0) side.shield += plan.shield;
   if (plan.oilGain > 0) side.oil = Math.min(TUNING.oilCap, side.oil + plan.oilGain);
   side.score += plan.scoreGain;
+  side.streak = plan.streakAfter;
+  if (plan.fate) notes.push("the river favours it");
+  if (plan.streakAfter >= 2) notes.push("streak x" + plan.streakAfter);
   if (plan.surge) notes.push("SURGE pair of " + card.value + "s");
   if (plan.crossing) {
     side.crossings += 1;
@@ -178,8 +191,10 @@ export function showcaseState(kind) {
   state.foe.life = 13; state.foe.shield = 0; state.foe.oil = 5;
   state.foe.score = 36; state.foe.crossings = 1;
   state.round = 6;
+  state.player.streak = 2;
+  state.foe.streak = 1;
   state.deck = state.deck.slice(0, 14);
-  say(state, "Your Tide 9 is banked. Play Ember 9 for a SURGE, or capture Ember 6.");
+  say(state, "MOONFLOOD: Tide mends +2. Play Ember 9 for a SURGE, or ride the flood.");
   if (kind === "win") {
     state.foe.life = 0; state.player.crossings = 3; state.player.score = 68;
     state.over = "win";

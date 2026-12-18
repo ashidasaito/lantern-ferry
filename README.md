@@ -19,6 +19,9 @@ before his Ember lands, or race him to the third crossing.
 - Bank a pair of equal values for a SURGE. Every third card of one suit
   banked makes a CROSSING. First to three crossings, or last lantern
   standing at 20 life, wins.
+- The river favours a new suit every round (Emberwind, Moonflood,
+  Reedmarket, Stonebank), boosting that suit for both sides, and
+  chaining captures or combos builds a streak worth bonus score.
 - Cards cost lantern oil. Burn a card you cannot afford for more oil.
 - Mouse or keyboard: keys 1 to 5 select, Enter plays, X burns, H shows
   the rules, M mutes, Space starts a new match.

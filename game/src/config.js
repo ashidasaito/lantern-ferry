@@ -25,6 +25,19 @@ export const TUNING = {
   maxValue: 10,
 };
 
+// The river itself changes every round. One suit is favoured by the
+// night's fate, so the best play this round is rarely the best next round.
+export const FATES = [
+  { suit: "ember", name: "EMBERWIND", text: "Ember burns +2 tonight" },
+  { suit: "tide", name: "MOONFLOOD", text: "Tide mends +2 tonight" },
+  { suit: "reed", name: "REEDMARKET", text: "Reed gathers +1 oil, +4 score" },
+  { suit: "stone", name: "STONEBANK", text: "Stone wards +2 tonight" },
+];
+
+export function fateOf(state) {
+  return FATES[(state.round - 1) % FATES.length];
+}
+
 export function suitOf(card) {
   return SUITS.find((s) => s.id === card.suit);
 }

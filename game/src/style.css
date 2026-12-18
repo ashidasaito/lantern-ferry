@@ -105,6 +105,13 @@ body {
 
 .river-label { width: 196px; text-align: center; font-size: 21px; font-weight: bold; letter-spacing: 2px; color: #9fdcff; }
 .river-label span { font-size: 13.5px; color: #cfe8ef; letter-spacing: 0; }
+#fate-box {
+  margin-top: 7px; padding: 6px 8px; border-radius: 10px; font-size: 13.5px;
+  letter-spacing: 0; line-height: 1.35; color: #e8f4f6;
+  background: rgba(4, 24, 33, 0.88); border: 2px solid #ffb52e;
+}
+#fate-box b { font-size: 15px; letter-spacing: 1px; }
+.streak { color: #ffb52e; font-weight: bold; }
 #intent-box {
   width: 300px; min-height: 96px; border-radius: 13px; padding: 10px 13px;
   background: rgba(60, 16, 8, 0.9); border: 2px solid #ff5a3c; font-size: 16.5px; line-height: 1.4;

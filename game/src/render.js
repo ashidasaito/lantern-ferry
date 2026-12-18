@@ -1,6 +1,6 @@
 // Drawing the table. Every screen the judge sees comes from here:
 // title, the duel table with both hands, and the win and loss overlays.
-import { SUITS, TUNING, suitOf, costOf, cardName } from "./config.js";
+import { SUITS, TUNING, suitOf, costOf, cardName, fateOf } from "./config.js";
 import { previewPlay } from "./state.js";
 import { counterHint } from "./ai.js";
 
@@ -75,6 +75,7 @@ function sideHtml(name, side, foe) {
     + '<div class="side-stats">Life <b>' + Math.max(0, side.life) + "</b> / " + TUNING.life
     + (side.shield > 0 ? " &nbsp;Ward <b>" + side.shield + "</b>" : "")
     + "<br>Score <b>" + side.score + "</b> &nbsp;Oil <b>" + side.oil + "</b>"
+    + (side.streak >= 2 ? " <span class=\"streak\">Streak×" + side.streak + "</span>" : "")
     + '<br><span class="crossings">' + lamps + "</span> crossings "
     + side.crossings + "/" + TUNING.crossingsToWin + "</div>";
 }
@@ -90,8 +91,10 @@ export function previewText(state, selected) {
   if (plan.heal) parts.push("heals " + plan.heal);
   if (plan.shield) parts.push("wards " + plan.shield);
   if (plan.oilGain) parts.push("gains " + plan.oilGain + " oil");
+  if (plan.fate) parts.push("<b>river favours it</b>");
   if (plan.surge) parts.push("<b>SURGE pair</b>");
   if (plan.crossing) parts.push("<b>completes a CROSSING</b>");
+  if (plan.streakAfter >= 2) parts.push("<b>streak x" + plan.streakAfter + "</b>");
   parts.push("scores " + plan.scoreGain);
   return parts.join(", ") + ".";
 }
@@ -100,6 +103,10 @@ export function renderTable(state, ui) {
   el("round-label").textContent = "Round " + state.round
     + (state.turn === "player" ? ", your move" : ", Ferryman moves");
   el("deck-label").textContent = "Deck " + state.deck.length + " cards";
+  const fate = fateOf(state);
+  const fateSuit = SUITS.find((s) => s.id === fate.suit);
+  el("fate-box").innerHTML = "<b style=\"color:" + fateSuit.color + "\">"
+    + fateSuit.glyph + " " + fate.name + "</b><br>" + fate.text;
   el("foe-card").innerHTML = sideHtml("THE FERRYMAN", state.foe, true);
   el("foe-card").className = "side-card foe";
   el("player-card").innerHTML = sideHtml("YOU, THE TRAVELLER", state.player, false);
@@ -113,7 +120,7 @@ export function renderTable(state, ui) {
   el("player-hand").innerHTML = state.player.hand.map((card, i) => {
     const plan = previewPlay(state, state.player, state.foe, card);
     const tag = plan.crossing ? "CROSSING" : plan.surge ? "SURGE"
-      : plan.capture ? "CAPTURE" : "";
+      : plan.capture ? "CAPTURE" : plan.fate ? "FAVOURED" : "";
     return cardHtml(card, {
       index: i, selected: i === ui.selected, keyHint: i + 1, tag,
       unaffordable: state.player.oil < costOf(card),
@@ -148,6 +155,9 @@ export function renderLegend() {
     + "<div>Every third card of one suit banked makes a <b>CROSSING</b>, +"
     + TUNING.crossingDamage + " damage. First to " + TUNING.crossingsToWin
     + " crossings, or last lantern standing, wins.</div>"
+    + "<div>Each round the river favours one suit: <b>EMBERWIND, MOONFLOOD, "
+    + "REEDMARKET, STONEBANK</b> rotate, boosting that suit for both sides.</div>"
+    + "<div>Chain captures and combos to build a <b>streak</b> for bonus score.</div>"
     + "<div>Cards cost lantern oil, top right. Burn a card with X for +"
     + TUNING.discardOil + " oil. His next play is always face up: counter it.</div>";
 }
@@ -161,7 +171,8 @@ export function showOverlay(kind, state) {
       + "<h2>Outplay the Ferryman, cross the river first</h2>"
       + "<p>He shows his next card face up. Capture river cards by matching suits, "
       + "bank pairs for a SURGE, and make three CROSSINGS before your lantern dies. "
-      + "Every card costs lantern oil, so burn what you cannot afford.</p>"
+      + "The river favours a new suit every round, so ride its fate and chain "
+      + "captures into a streak. Every card costs lantern oil.</p>"
       + '<div class="suits-line">' + suitsLine + "</div>"
       + "<p>Mouse or keys 1 to 5 pick a card, Enter plays it, X burns it for oil.</p>"
       + '<button id="start-btn" type="button">Light the lantern (Space)</button></div>';
